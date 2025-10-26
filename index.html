@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>HBD HBD HBD</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+  }
+  h1 {
+    margin-top: 100px;
+    font-size: 3em;
+    color: #333;
+  }
+  p {
+    font-size: 1.4em;
+    color: #444;
+  }
+  button {
+    margin-top: 30px;
+    background: #ff9f43;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #ff6f00;
+    transform: scale(1.1);
+  }
+  .confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎂 SELAMAT SELAMAT ULANG TAONNNNN <span id="name">Aca</span>! 🎂</h1>
+<p>DENGERIN LAGU GUE NIH</p>
+<button onclick="showWish()">klik coba</button>
+
+<!-- Lagu otomatis -->
+<audio id="music" autoplay loop>
+  <!-- ganti link di bawah dengan lagu mp3 lo sendiri -->
+  <source src="gitar.mp3" type="audio/mpeg">
+</audio>
+
+<canvas class="confetti"></canvas>
+
+<script>
+// --- confetti ---
+const canvas = document.querySelector('.confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confettis = [];
+for(let i=0;i<150;i++){
+  confettis.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*6+2,
+    c: `hsl(${Math.random()*360},100%,50%)`,
+    s: Math.random()*3+1
+  });
+}
+
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettis.forEach(c=>{
+    ctx.beginPath();
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fillStyle=c.c;
+    ctx.fill();
+  });
+}
+
+function updateConfetti(){
+  confettis.forEach(c=>{
+    c.y+=c.s;
+    if(c.y>canvas.height){
+      c.y=0;
+      c.x=Math.random()*canvas.width;
+    }
+  });
+}
+
+function animate(){
+  drawConfetti();
+  updateConfetti();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// --- ucapan random ---
+function showWish(){
+  const wishes = [
+    "semoga saldo e-wallet nya unlimited",
+    "semoga dapet gebetan",
+    "semoga (isi sendiri mau semoga apa)",
+    "semoga hukum making menghukum",
+    "semoga makin rawr"
+  ];
+  alert(wishes[Math.floor(Math.random()*wishes.length)]);
+}
+
+// --- autoplay fix buat browser ---
+document.addEventListener('click', () => {
+  const music = document.getElementById('music');
+  if (music.paused) music.play();
+});
+</script>
+
+</body>
+</html>
